@@ -152,10 +152,18 @@ function plural(n, word) {
 
 // A free link that opens directions in the phone's maps app (or Google Maps
 // in a browser). No API key needed.
+// - Spots you've verified or added: we trust our pin, so we send the exact spot.
+// - Other spots (OpenStreetMap pins can be a little off): we send the shop's
+//   name + area + "Kozhikode", so Google finds its own listing for that shop,
+//   which is usually more accurate. We only link to Google; nothing is copied.
 function directionsUrl(spot) {
+  const trustPin = spot.verified || spot.mine;
+  const destination = trustPin
+    ? `${spot.lat},${spot.lng}`
+    : [spot.name, spot.area, "Kozhikode, Kerala"].filter(Boolean).join(", ");
   let url =
     "https://www.google.com/maps/dir/?api=1" +
-    `&destination=${spot.lat},${spot.lng}` +
+    `&destination=${encodeURIComponent(destination)}` +
     "&travelmode=driving";
   if (userLocation) url += `&origin=${userLocation[0]},${userLocation[1]}`;
   return url;

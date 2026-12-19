@@ -28,3 +28,6 @@ create policy "Anyone can suggest a spot"
 revoke all on public.suggestions from anon, authenticated;
 grant insert on public.suggestions to anon;
 grant select, insert, update, delete on public.suggestions to service_role;
+
+-- Tell the API about the new table right away
+notify pgrst, 'reload schema';
