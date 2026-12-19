@@ -1385,3 +1385,21 @@ body.adding #map .leaflet-interactive {
 .sugg-review .editor-actions {
   margin-top: 6px;
 }
+
+/* ---------- Check spots (edit mode) ---------- */
+.check-bar {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+
+.check-bar p {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+}
+
+.check-help a {
+  color: var(--brand);
+  font-weight: 600;
+}

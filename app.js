@@ -63,6 +63,7 @@ let mySpots = { edits: {}, added: [] };
 let category = localStorage.getItem("chaya-category") === "cafe" ? "cafe" : "tea"; // which tab
 let editorOn = false; // true only with tools/serve.py on your Mac
 let showHidden = false; // edit mode: also list spots you hid
+let checking = false; // edit mode: walking through unchecked spots one by one
 let moving = null; // edit mode: the item whose pin is being moved
 let adding = false; // edit mode: waiting for a tap on the map
 let suggestionsOn = false; // edit mode: Supabase is set up in tools/supabase.json
@@ -683,7 +684,10 @@ async function shareSpot(item) {
 $("detail-back").addEventListener("click", () => {
   if (suggesting) cancelSuggest();
   else if (newSpotMarker) cancelAdding();
-  else closeDetail();
+  else {
+    checking = false;
+    closeDetail();
+  }
 });
 
 function openFromHash() {
@@ -1008,7 +1012,12 @@ async function updateSpot(item, changes, message) {
     return;
   }
   const ok = await saveMySpots(message);
-  if (ok) refreshAfterEdit(spot.id);
+  if (!ok) return;
+  refreshAfterEdit(spot.id);
+  // While checking, a spot that's now verified or hidden is done: go to the next one
+  if (checking && (changes.verified === true || changes.hidden === true)) {
+    openNextToCheck(item.key, spot.name);
+  }
 }
 
 // Rebuild pins and list, and reopen the spot you were looking at
@@ -1031,9 +1040,10 @@ function editorPanelHtml(item) {
   return (
     `<section class="editor" aria-label="Edit this spot">` +
     `<h3>Edit mode <span>only you see this</span></h3>` +
+    (checking ? checkBarHtml(item) : "") +
     `<div class="editor-actions">` +
     `<button type="button" class="btn ${spot.verified ? "" : "btn-verify"}" data-act="verify">` +
-    (spot.verified ? "Remove verified" : `${ICONS.check(16)} Mark verified`) +
+    (spot.verified ? "Remove verified" : `${ICONS.check(16)} ${checking ? "Looks right" : "Mark verified"}`) +
     `</button>` +
     `<button type="button" class="btn" data-act="move">Move pin</button>` +
     `<button type="button" class="btn" data-act="details">Edit details</button>` +
@@ -1061,6 +1071,8 @@ function wireEditorPanel(item) {
     updateSpot(item, { verified: !item.spot.verified }, item.spot.verified ? "Removed verified" : "Marked as verified ✓")
   );
   on("move", () => startMoving(item));
+  on("skip", () => openNextToCheck(item.key, item.spot.name));
+  on("stop-check", stopChecking);
   on("details", () => showDetailsForm(item));
   on("hide", () => {
     if (confirm(`Hide "${item.spot.name}" from the app?\nYou can unhide it later in edit mode.`)) {
@@ -1073,6 +1085,89 @@ function wireEditorPanel(item) {
     mySpots.added = mySpots.added.filter((s) => s.id !== item.spot.id);
     if (await saveMySpots("Deleted")) refreshAfterEdit(null);
   });
+}
+
+// ----- Check spots one by one -----
+// Spots that still need checking, in the open tab, A to Z
+function spotsToCheck() {
+  return allSpots.filter((i) => !i.spot.verified && !i.spot.hidden && categoryOf(i.spot) === category);
+}
+
+// Google Maps search for the shop, to compare its name and place with ours.
+// It's only a link: nothing is copied from Google.
+function compareUrl(spot) {
+  const q = [spot.name, spot.area, "Kozhikode"].filter(Boolean).join(" ");
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
+function checkBarHtml(item) {
+  const list = spotsToCheck();
+  const left = list.length;
+  return (
+    `<div class="check-bar">` +
+    `<p><strong>Checking spots</strong> · ${left} left in ${category === "tea" ? "Tea spots" : "Cafes"}</p>` +
+    `<p class="check-help">Is the name right, and is the pin on the shop? ` +
+    `<a href="${compareUrl(item.spot)}" target="_blank" rel="noopener">Compare on Google Maps ↗</a></p>` +
+    `<div class="editor-actions">` +
+    `<button type="button" class="btn btn-small" data-act="skip">Skip →</button>` +
+    `<button type="button" class="btn btn-small" data-act="stop-check">Stop checking</button>` +
+    `</div></div>`
+  );
+}
+
+function openNextToCheck(afterKey, afterName = "") {
+  const list = spotsToCheck();
+  if (list.length === 0) {
+    checking = false;
+    toast(`All ${category === "tea" ? "tea spots" : "cafes"} are checked 🎉`);
+    if (selected) closeDetail();
+    return;
+  }
+  // The next spot alphabetically after the one you were on (or the first one).
+  // Same-named spots are kept in a fixed order by their id.
+  let next = list[0];
+  if (afterKey) {
+    const byName = (a, b) =>
+      String(a.spot.name).localeCompare(String(b.spot.name)) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+    const order = allSpots.filter((i) => categoryOf(i.spot) === category).sort(byName);
+    let pos = order.findIndex((i) => i.key === afterKey);
+    if (pos === -1) {
+      // The spot was just hidden, so it's no longer in the list: find where it was by name
+      const fake = { key: afterKey, spot: { name: afterName } };
+      pos = order.findIndex((i) => byName(i, fake) > 0) - 1;
+      if (pos < -1) pos = order.length - 1;
+    }
+    const todo = new Set(list.map((i) => i.key));
+    for (let n = 1; n <= order.length; n++) {
+      const cand = order[(pos + n) % order.length];
+      if (todo.has(cand.key) && cand.key !== afterKey) {
+        next = cand;
+        break;
+      }
+    }
+  }
+  if (selected) {
+    // close quietly so the next one opens fresh
+    markerEl(selected)?.classList.remove("selected");
+    selected.marker.setZIndexOffset(0);
+    selected = null;
+  }
+  openDetail(next, { fly: false });
+  flyToPoint([next.spot.lat, next.spot.lng], 18);
+}
+
+function startChecking() {
+  checking = true;
+  if (mode === "nearby") setMode("all");
+  openNextToCheck(null);
+}
+
+function stopChecking() {
+  checking = false;
+  if (selected) {
+    const item = selected;
+    openDetail(item, { fly: false }); // redraw without the checking bar
+  }
 }
 
 // ----- Move a pin -----
@@ -1234,8 +1329,10 @@ function setupEditorBar() {
     (suggestionsOn
       ? `<button type="button" class="btn btn-small" id="review-btn">Suggestions <span class="cat-count" id="sugg-count"></span></button>`
       : "") +
+    `<button type="button" class="btn btn-small" id="check-btn">Check spots</button>` +
     `<button type="button" class="btn btn-primary btn-small" id="add-spot">+ Add spot</button>`;
   listView.insertBefore(bar, listView.firstChild);
+  $("check-btn").addEventListener("click", startChecking);
   if (suggestionsOn) {
     $("review-btn").addEventListener("click", showSuggestions);
     refreshSuggestionCount();
