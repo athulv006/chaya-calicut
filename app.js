@@ -60,6 +60,7 @@ let sheetState = "peek"; // phones only: "peek" or "full"
 // Your own changes, from data/my-spots.json
 let baseSpots = []; // spots from spots.json (OpenStreetMap)
 let mySpots = { edits: {}, added: [] };
+let category = localStorage.getItem("chaya-category") === "cafe" ? "cafe" : "tea"; // which tab
 let editorOn = false; // true only with tools/serve.py on your Mac
 let showHidden = false; // edit mode: also list spots you hid
 let moving = null; // edit mode: the item whose pin is being moved
@@ -78,6 +79,21 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 const pinIcon = L.divIcon({
   className: "tea-pin",
   html: `<span class="pin">${ICONS.cup(15)}</span>`,
+  iconSize: [32, 32],
+  iconAnchor: [16, 38],
+});
+
+// Cafes get their own pin colour
+const cafePinIcon = L.divIcon({
+  className: "tea-pin cafe",
+  html: `<span class="pin">${ICONS.cup(15)}</span>`,
+  iconSize: [32, 32],
+  iconAnchor: [16, 38],
+});
+
+const cafeVerifiedPinIcon = L.divIcon({
+  className: "tea-pin cafe verified",
+  html: `<span class="pin">${ICONS.cup(15)}</span><span class="pin-check">${ICONS.check(10)}</span>`,
   iconSize: [32, 32],
   iconAnchor: [16, 38],
 });
@@ -342,6 +358,47 @@ function drawRadius() {
   }).addTo(map);
 }
 
+// ---------- Tea spot or cafe? ----------
+// Spots downloaded with the newest tools/update-spots.py have a "category".
+// For older data (or spots without one) we guess from the name.
+const TEA_WORDS = /\btea\b|tea ?sho|tea ?stall|chaya|chaaya|chayakkada|\bchai\b|sulaimani|thattukada|\bt kada\b|canteen/i;
+
+function categoryOf(spot) {
+  if (spot.category === "tea" || spot.category === "cafe") return spot.category;
+  if (TEA_WORDS.test(spot.name || "")) return "tea";
+  if (/^tea shop$/i.test(spot.specialty || "")) return "tea";
+  return "cafe";
+}
+
+const CATEGORY_WORDS = { tea: ["tea spot", "Tea spot"], cafe: ["cafe", "Cafe"] };
+
+function setCategory(cat, { keepSearch = false } = {}) {
+  if (cat !== "tea" && cat !== "cafe") return;
+  category = cat;
+  localStorage.setItem("chaya-category", cat);
+  document.querySelectorAll(".cat-tab").forEach((t) => {
+    const on = t.dataset.cat === cat;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", String(on));
+  });
+  if (!keepSearch && selected) closeDetail();
+}
+
+function updateCounts() {
+  const n = { tea: 0, cafe: 0 };
+  allSpots.forEach((i) => n[categoryOf(i.spot)]++);
+  $("count-tea").textContent = n.tea;
+  $("count-cafe").textContent = n.cafe;
+}
+
+document.querySelectorAll(".cat-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    setCategory(tab.dataset.cat);
+    render();
+    if (searchEl.value) updateSuggestions();
+  });
+});
+
 // ---------- Filtering ----------
 function searchQuery() {
   return searchEl.value.trim().toLowerCase();
@@ -357,6 +414,7 @@ function visibleSpots() {
   const query = searchQuery();
   let items = allSpots
     .map((item) => ({ ...item, distance: distanceTo(item) }))
+    .filter((item) => categoryOf(item.spot) === category)
     .filter((item) => matchesSearch(item.spot, query));
 
   if (mode === "nearby" && userLocation) {
@@ -445,6 +503,8 @@ function render() {
   });
 
   // Status line and empty states
+  const [word, Word] = CATEGORY_WORDS[category];
+  updateCounts();
   if (allSpots.length === 0) {
     statusEl.textContent = "";
     showEmpty({
@@ -453,7 +513,7 @@ function render() {
       text: "Add spots to data/spots.json and they'll show up here.",
     });
   } else if (items.length === 0 && mode === "nearby") {
-    statusEl.textContent = `No spots within ${radiusKm} km`;
+    statusEl.textContent = `No ${word}s within ${radiusKm} km`;
     const bigger = Math.min(MAX_RADIUS_KM, radiusKm < 5 ? 5 : MAX_RADIUS_KM);
     const actions = [];
     if (query) {
@@ -461,10 +521,10 @@ function render() {
     } else if (radiusKm < MAX_RADIUS_KM) {
       actions.push({ label: `Look within ${bigger} km`, primary: true, onClick: () => setRadius(bigger, true) });
     }
-    actions.push({ label: "Show all spots", onClick: () => { setMode("all"); render(); } });
+    actions.push({ label: `Show all ${word}s`, onClick: () => { setMode("all"); render(); } });
     showEmpty({
       icon: "📍",
-      title: query ? `Nothing nearby matches “${query}”` : "No tea spots this close",
+      title: query ? `Nothing nearby matches “${query}”` : `No ${word}s this close`,
       text: query
         ? "Clear the search, or look at every spot in the city."
         : "Try a bigger distance, or look at every spot in the city.",
@@ -475,12 +535,18 @@ function render() {
     showEmpty({
       icon: "🔍",
       title: `No spots match “${query}”`,
-      text: "Check the spelling, or search for an area like Beach or Mananchira.",
-      actions: [{ label: "Clear search", primary: true, onClick: clearSearch }],
+      text: `Check the spelling, or look in ${category === "tea" ? "Cafes" : "Tea spots"}.`,
+      actions: [
+        { label: "Clear search", primary: true, onClick: clearSearch },
+        {
+          label: `Look in ${category === "tea" ? "Cafes" : "Tea spots"}`,
+          onClick: () => { setCategory(category === "tea" ? "cafe" : "tea"); render(); },
+        },
+      ],
     });
   } else {
     hideEmpty();
-    let text = plural(items.length, "spot");
+    let text = plural(items.length, word);
     const nVerified = items.filter((i) => i.spot.verified).length;
     if (nVerified && mode === "all" && !query) text += ` (${nVerified} verified)`;
     if (mode === "nearby") text += ` within ${radiusKm} km, closest first`;
@@ -496,6 +562,10 @@ function markerEl(item) {
 
 // ---------- Spot details ----------
 function openDetail(item, { fly = true } = {}) {
+  if (categoryOf(item.spot) !== category) {
+    setCategory(categoryOf(item.spot), { keepSearch: true });
+    render();
+  }
   const prev = selected;
   selected = item;
   if (prev && prev !== item) {
@@ -518,6 +588,7 @@ function openDetail(item, { fly = true } = {}) {
   detailBody.innerHTML =
     `<h2 id="detail-name">${escapeHtml(spot.name)}</h2>` +
     (spot.area ? `<p class="detail-area">${escapeHtml(spot.area)}</p>` : "") +
+    `<p class="detail-cat">${categoryOf(spot) === "tea" ? "☕ Tea spot" : "🥐 Cafe"}</p>` +
     (spot.verified
       ? `<p class="verified-pill">${ICONS.check(14)} Verified: we've checked this spot</p>`
       : "") +
@@ -636,8 +707,13 @@ function updateSuggestions() {
       else if (matchesSearch(item.spot, query)) score = 3;
       if (score !== null) scored.push({ item, score });
     });
+    // Spots in the open tab come first, then the other tab
+    const other = (i) => Number(categoryOf(i.spot) !== category);
     scored.sort(
-      (a, b) => a.score - b.score || String(a.item.spot.name).localeCompare(String(b.item.spot.name))
+      (a, b) =>
+        other(a.item) - other(b.item) ||
+        a.score - b.score ||
+        String(a.item.spot.name).localeCompare(String(b.item.spot.name))
     );
     currentSuggestions = scored.slice(0, MAX_SUGGESTIONS).map((s) => s.item);
   }
@@ -648,7 +724,9 @@ function updateSuggestions() {
     li.id = `sugg-${index}`;
     li.setAttribute("role", "option");
     li.setAttribute("aria-selected", "false");
-    const sub = [item.spot.area, item.spot.specialty].filter(Boolean).join(" · ");
+    const sub = [categoryOf(item.spot) === "tea" ? "Tea spot" : "Cafe", item.spot.area, item.spot.specialty]
+      .filter(Boolean)
+      .join(" · ");
     li.innerHTML =
       `<span class="sugg-icon" aria-hidden="true">${ICONS.cup()}</span>` +
       `<span class="sugg-text"><span class="sugg-name">${highlight(String(item.spot.name), query)}${verifiedMark(item.spot)}</span>` +
@@ -681,6 +759,7 @@ function chooseSuggestion(index) {
   hideSuggestions();
   // Make sure the chosen spot is listed even if it's outside "Nearby"
   if (mode === "nearby" && userLocation && distanceTo(item) > radiusKm) setMode("all");
+  if (categoryOf(item.spot) !== category) setCategory(categoryOf(item.spot), { keepSearch: true });
   render();
   searchEl.blur();
   openDetail(item);
@@ -1013,8 +1092,13 @@ const FIELDS = [
 ];
 
 function detailsFormHtml(spot, submitLabel) {
+  const cat = spot.name ? categoryOf(spot) : category;
   return (
     `<form class="editor-box editor-form">` +
+    `<label><span>Type</span><select name="category">` +
+    `<option value="tea"${cat === "tea" ? " selected" : ""}>☕ Tea spot</option>` +
+    `<option value="cafe"${cat === "cafe" ? " selected" : ""}>🥐 Cafe</option>` +
+    `</select></label>` +
     FIELDS.map(
       ([key, label, hint]) =>
         `<label><span>${label}${key === "name" ? " *" : ""}</span>` +
@@ -1031,6 +1115,7 @@ function detailsFormHtml(spot, submitLabel) {
 function readForm(form) {
   const out = {};
   FIELDS.forEach(([key]) => (out[key] = form.elements[key].value.trim()));
+  out.category = form.elements.category.value;
   return out;
 }
 
@@ -1052,7 +1137,7 @@ function startAdding() {
   if (selected) closeDetail();
   adding = true;
   document.body.classList.add("adding");
-  toast("Tap the map where the tea spot is");
+  toast(`Tap the map where the ${category === "tea" ? "tea spot" : "cafe"} is`);
   if (isPhoneLayout()) setSheet("peek");
 }
 
@@ -1074,7 +1159,7 @@ function placeNewSpot(latlng) {
   listView.hidden = true;
   detailView.hidden = false;
   detailBody.innerHTML =
-    `<h2 id="detail-name">Add a tea spot</h2>` +
+    `<h2 id="detail-name">Add a ${category === "tea" ? "tea spot" : "cafe"}</h2>` +
     `<p class="detail-area">Drag the pin if it's not quite right. New spots are marked verified.</p>` +
     `<section class="editor">${detailsFormHtml({}, "Add spot")}</section>`;
   const form = detailBody.querySelector("form");
@@ -1159,7 +1244,10 @@ function buildSpots() {
   allSpots.forEach(({ marker }) => map.removeLayer(marker));
   allSpots = merged.map((spot, index) => {
     const marker = L.marker([spot.lat, spot.lng], {
-      icon: spot.verified ? verifiedPinIcon : pinIcon,
+      icon:
+        categoryOf(spot) === "cafe"
+          ? spot.verified ? cafeVerifiedPinIcon : cafePinIcon
+          : spot.verified ? verifiedPinIcon : pinIcon,
       title: spot.name,
       alt: spot.name,
       riseOnHover: true,
@@ -1223,6 +1311,7 @@ async function loadSpots() {
 window.addEventListener("hashchange", openFromHash);
 
 setSheet("peek");
+setCategory(category);
 loadSpots();
 
 // ---------- Service worker (installable, offline-friendly PWA) ----------

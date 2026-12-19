@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Chaya Calicut</title>
-  <meta name="description" content="Find tea spots in Kozhikode." />
+  <meta name="description" content="Find tea spots and cafes in Kozhikode." />
   <meta name="theme-color" content="#5c3317" />
 
   <!-- PWA -->
@@ -32,17 +32,17 @@
       </span>
       <div class="brand-text">
         <h1>Chaya Calicut</h1>
-        <p class="tagline">Tea spots in Kozhikode</p>
+        <p class="tagline">Tea spots &amp; cafes in Kozhikode</p>
       </div>
     </div>
 
     <div class="search-wrap" role="search">
       <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
-      <label for="search" class="visually-hidden">Search tea spots</label>
+      <label for="search" class="visually-hidden">Search tea spots and cafes</label>
       <input
         id="search"
         type="search"
-        placeholder="Search tea spots or areas"
+        placeholder="Search spots, cafes or areas"
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
@@ -77,6 +77,16 @@
 
     <!-- List view -->
     <div id="list-view" class="view">
+      <!-- Tea spots / Cafes -->
+      <div class="cat-tabs" role="tablist" aria-label="What to show">
+        <button type="button" class="cat-tab active" role="tab" aria-selected="true" data-cat="tea">
+          <span aria-hidden="true">☕</span> Tea spots <span class="cat-count" id="count-tea"></span>
+        </button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="cafe">
+          <span aria-hidden="true">🥐</span> Cafes <span class="cat-count" id="count-cafe"></span>
+        </button>
+      </div>
+
       <div class="filters">
         <div class="segmented" role="radiogroup" aria-label="Which spots to show">
           <button type="button" class="seg active" role="radio" aria-checked="true" data-mode="all">All spots</button>

@@ -1,6 +1,6 @@
 # Chaya Calicut
 
-A free PWA for finding tea spots in Kozhikode.
+A free PWA for finding tea spots and cafes in Kozhikode.
 Plain HTML, CSS and JavaScript, with Leaflet + OpenStreetMap for the map.
 
 ## Files
@@ -75,6 +75,13 @@ to the "added" list in data/my-spots.json:
 To get lat/lng: open openstreetmap.org, right-click the spot,
 choose "Show address", and copy the two numbers.
 
+## Tea spots and Cafes
+The list has two tabs: Tea spots and Cafes. Each place has a "category"
+("tea" or "cafe"). The download script picks it from the OpenStreetMap
+tags and the name (chaya, chai, tea shop, sulaimani... means tea).
+If a place is in the wrong tab, open it in edit mode, choose
+Edit details, and change Type.
+
 ## How the app works for people
 - Phones: the map fills the screen. The list sits in a sheet at the
   bottom: drag the little bar up for more list, down for more map.
@@ -86,4 +93,4 @@ choose "Show address", and copy the two numbers.
 
 ## After changing any file
 Open sw.js and raise the number in CACHE_NAME (for example
-chaya-v5 to chaya-v6), so phones that installed the app get the update.
+chaya-v6 to chaya-v7), so phones that installed the app get the update.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Download tea spots in Kozhikode from OpenStreetMap and save them to
-data/spots.json.
+Download tea spots and cafes in Kozhikode from OpenStreetMap and save
+them to data/spots.json. Each place gets a "category": "tea" or "cafe".
 
 Run it from the chaya-calicut folder:
     python3 tools/update-spots.py
@@ -13,6 +13,7 @@ OpenStreetMap data is open (ODbL licence) as long as we credit
 
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.parse
@@ -101,6 +102,25 @@ def specialty_of(tags):
     return "Cafe" if tags.get("amenity") == "cafe" else ""
 
 
+# Words that mark a place as a tea spot (the rest are cafes)
+TEA_WORDS = re.compile(
+    r"\btea\b|tea ?sho|tea ?stall|chaya|chaaya|chayakkada|\bchai\b|sulaimani|thattukada|\bt kada\b|canteen",
+    re.IGNORECASE,
+)
+
+
+def category_of(tags, name):
+    """'tea' for tea shops / chaya kadas, 'cafe' for everything else."""
+    if tags.get("shop") == "tea":
+        return "tea"
+    if TEA_WORDS.search(name):
+        return "tea"
+    cuisine = tags.get("cuisine", "").lower()
+    if re.search(r"(^|;)\s*(tea|chai)\s*($|;)", cuisine):
+        return "tea"
+    return "cafe"
+
+
 def to_spots(data):
     spots = []
     seen = set()
@@ -123,6 +143,7 @@ def to_spots(data):
             "area": area_of(tags),
             "lat": round(lat, 6),
             "lng": round(lng, 6),
+            "category": category_of(tags, name),
             "specialty": specialty_of(tags),
             "hours": tags.get("opening_hours", ""),
             "source": "OpenStreetMap",
@@ -149,7 +170,8 @@ def main():
     with open(OUTPUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"Saved {len(spots)} tea spots to data/spots.json")
+    n_tea = sum(1 for s in spots if s["category"] == "tea")
+    print(f"Saved {n_tea} tea spots and {len(spots) - n_tea} cafes to data/spots.json")
 
 
 if __name__ == "__main__":

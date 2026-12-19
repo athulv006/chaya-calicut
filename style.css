@@ -602,6 +602,7 @@ a {
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* long names get "…" instead of widening the cards */
   gap: 8px;
 }
 
@@ -1226,4 +1227,86 @@ body.adding #map .leaflet-interactive {
 
 .tea-pin.verified.selected .pin {
   background: var(--accent);
+}
+
+/* ---------- Tea spots / Cafes tabs ---------- */
+.cat-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--tint);
+}
+
+.cat-tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.cat-tab.active {
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--shadow-sm);
+}
+
+.cat-count {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 20px;
+}
+
+.cat-tab.active .cat-count {
+  background: var(--accent-soft);
+  color: var(--brand);
+}
+
+.cat-count:empty {
+  display: none;
+}
+
+.detail-cat {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Cafe pins: deep teal, so they look different from tea spots */
+.tea-pin.cafe .pin {
+  background: #2f5f6b;
+}
+
+.tea-pin.cafe:hover .pin,
+.tea-pin.cafe.hover .pin {
+  background: #3b7584;
+}
+
+.tea-pin.cafe.selected .pin {
+  background: var(--accent);
+}
+
+.editor-form select {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font: inherit;
 }
