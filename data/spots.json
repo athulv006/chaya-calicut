@@ -1,0 +1,1280 @@
+{
+  "_source": "OpenStreetMap, via the Overpass API. © OpenStreetMap contributors, ODbL licence.",
+  "_updated": "2026-12-20",
+  "spots": [
+    {
+      "id": "osm-node-8903738109",
+      "name": "Adaminte Chayakada",
+      "lat": 11.287454,
+      "lng": 75.784124,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7472840419",
+      "name": "ahr food vengeri",
+      "lat": 11.305124,
+      "lng": 75.795749,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-965521119",
+      "name": "Airport cafe",
+      "lat": 11.139669,
+      "lng": 75.95446,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7506654372",
+      "name": "akkaradathiyil backery and cool bar",
+      "area": "pulparamb",
+      "lat": 11.293757,
+      "lng": 75.976374,
+      "specialty": "Coffee shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-899084888",
+      "name": "Akshaya Centre,Mathara Olavanna Panchayath",
+      "lat": 11.228171,
+      "lng": 75.832836,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-736699560",
+      "name": "Amba Bakery",
+      "area": "Govindapuram Road",
+      "lat": 11.248448,
+      "lng": 75.802936,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7521557807",
+      "name": "Ameen Bakery",
+      "area": "Edavannapara -Kondotty Road",
+      "lat": 11.180415,
+      "lng": 75.967583,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7750260744",
+      "name": "Ammankoth Cool & Coffee Bar",
+      "area": "Quilandy - Thamarassery - Edavanna Road",
+      "lat": 11.443817,
+      "lng": 75.876304,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7472923812",
+      "name": "Ashoka Tea Shop",
+      "lat": 11.251381,
+      "lng": 75.779118,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-5763265057",
+      "name": "Bakery",
+      "lat": 11.296836,
+      "lng": 75.834481,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7507095069",
+      "name": "bakery",
+      "lat": 11.244317,
+      "lng": 75.888296,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7503232079",
+      "name": "basheer coolbar2",
+      "lat": 11.151451,
+      "lng": 75.958725,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-6726272116",
+      "name": "Beef Shop",
+      "lat": 11.403151,
+      "lng": 75.977133,
+      "specialty": "Steak house",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7463881594",
+      "name": "Berger Lounge",
+      "lat": 11.255459,
+      "lng": 75.79177,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1075106403",
+      "name": "Best Tea Shop",
+      "lat": 11.195454,
+      "lng": 75.819006,
+      "specialty": "Puttu & tea",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895904845",
+      "name": "Beyondburg inc",
+      "lat": 11.258237,
+      "lng": 75.775272,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895909255",
+      "name": "Bikash babu sweets PT Usha",
+      "lat": 11.258843,
+      "lng": 75.775584,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7038941350",
+      "name": "Biriyani Sulaimani Akashavani",
+      "lat": 11.272796,
+      "lng": 75.775028,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1575006624",
+      "name": "Brothers Bakery",
+      "lat": 11.258178,
+      "lng": 75.802556,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-836321067",
+      "name": "Brown Town cafe",
+      "lat": 11.261913,
+      "lng": 75.80949,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-12343905243",
+      "name": "Bubble Tea",
+      "lat": 11.387154,
+      "lng": 75.919928,
+      "specialty": "Juice",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-6754414280",
+      "name": "Bullet Café",
+      "area": "Kovoor - Vellimadukunn Rd.",
+      "lat": 11.271789,
+      "lng": 75.830968,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7480019517",
+      "name": "bun club",
+      "lat": 11.256306,
+      "lng": 75.776432,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-799280614",
+      "name": "cafe 150 plus",
+      "lat": 11.272638,
+      "lng": 75.776825,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7471910249",
+      "name": "Cafe Cazamia",
+      "lat": 11.286728,
+      "lng": 75.800673,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7461278417",
+      "name": "Cafe Coffee Day",
+      "lat": 11.243524,
+      "lng": 75.836828,
+      "specialty": "Coffee shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-798687839",
+      "name": "Cafe Coffee Day",
+      "lat": 11.386556,
+      "lng": 75.917025,
+      "specialty": "Coffee shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7917662567",
+      "name": "Cafe Corner",
+      "area": "vazhakkad",
+      "lat": 11.247757,
+      "lng": 75.950665,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-6807519207",
+      "name": "Cafe Cubes M-DIT Campus",
+      "lat": 11.438112,
+      "lng": 75.764712,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895904844",
+      "name": "Cafe Dicaprio",
+      "lat": 11.258386,
+      "lng": 75.775221,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7485365387",
+      "name": "Cafe Lab",
+      "lat": 11.293084,
+      "lng": 75.824923,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-799338105",
+      "name": "cafe rikka",
+      "lat": 11.293807,
+      "lng": 75.827027,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-9791024496",
+      "name": "CAFE VALUE",
+      "lat": 11.269238,
+      "lng": 75.856043,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-824596061",
+      "name": "cafe vox",
+      "lat": 11.436487,
+      "lng": 75.900902,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7463851900",
+      "name": "Cafficana",
+      "lat": 11.252618,
+      "lng": 75.828254,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-6754560917",
+      "name": "Café 52nd",
+      "area": "Kozhikode, Kerala",
+      "lat": 11.273721,
+      "lng": 75.837158,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-12366308019",
+      "name": "Cake & Cafe Hot 'N' Coolbar",
+      "lat": 11.31867,
+      "lng": 75.939778,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-9432625626",
+      "name": "Calicut grills",
+      "area": "P T Usha Road.",
+      "lat": 11.25908,
+      "lng": 75.775928,
+      "specialty": "Kebab, tikka, chicken grill, rolls",
+      "hours": "Mo-Su 14:00-21:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-9790730250",
+      "name": "CANDID RESTO CAFE",
+      "lat": 11.262596,
+      "lng": 75.809742,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-6907920831",
+      "name": "chaathankutty tea shop",
+      "lat": 11.149783,
+      "lng": 75.921582,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-13175137262",
+      "name": "Chai Corner",
+      "lat": 11.30441,
+      "lng": 75.870078,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-8735500235",
+      "name": "Chai Makkani",
+      "lat": 11.275464,
+      "lng": 75.828456,
+      "specialty": "Indian, kerala",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7467458314",
+      "name": "chapathi company",
+      "lat": 11.234373,
+      "lng": 75.789256,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-799470425",
+      "name": "chayakkada",
+      "lat": 11.279375,
+      "lng": 75.762126,
+      "specialty": "Tea shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-799295053",
+      "name": "chennai cafe",
+      "lat": 11.271373,
+      "lng": 75.778087,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-3666188942",
+      "name": "Chick king",
+      "area": "Mavoor Road",
+      "lat": 11.259384,
+      "lng": 75.806854,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7509425134",
+      "name": "Chips Bazzar",
+      "area": "Mavoor-Medical College Road",
+      "lat": 11.262616,
+      "lng": 75.920262,
+      "specialty": "Tea shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7525170598",
+      "name": "Chunkzz Coolbar",
+      "lat": 11.11423,
+      "lng": 75.949543,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7040639067",
+      "name": "Club Sulaimani",
+      "lat": 11.253219,
+      "lng": 75.827156,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-647877780",
+      "name": "Coffee Beanz",
+      "lat": 11.256106,
+      "lng": 75.774834,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7461496140",
+      "name": "Cold Street",
+      "lat": 11.26448,
+      "lng": 75.811298,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-5273792362",
+      "name": "Coolbar & Tea shop",
+      "lat": 11.406848,
+      "lng": 75.831183,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1452651955",
+      "name": "CPM Bakes",
+      "area": "Kolikkal",
+      "lat": 11.448781,
+      "lng": 75.909148,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-799046022",
+      "name": "day cafe",
+      "lat": 11.269473,
+      "lng": 75.7811,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7475233018",
+      "name": "Desi Scoops",
+      "lat": 11.270184,
+      "lng": 75.77755,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7468228270",
+      "name": "devans cafe",
+      "lat": 11.247174,
+      "lng": 75.977729,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895895407",
+      "name": "Down Town Cafe",
+      "lat": 11.258607,
+      "lng": 75.775284,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-6697054933",
+      "name": "Dr. Cafe",
+      "lat": 11.269791,
+      "lng": 75.84375,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-11904927260",
+      "name": "Elakkai(ഏലക്കായ്)",
+      "area": "Kovoor - Vellimadukunn Road",
+      "lat": 11.275209,
+      "lng": 75.829103,
+      "specialty": "Burger, sandwich, chicken, tea, indian, kerala, snacks, coffee, momos",
+      "hours": "Mo-Su 16:00-02:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-5308465058",
+      "name": "Elements Jaiva Kada",
+      "lat": 11.257863,
+      "lng": 75.785931,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7461338069",
+      "name": "Eve's u",
+      "lat": 11.255397,
+      "lng": 75.824217,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-5275111101",
+      "name": "Famous Hot and Cool",
+      "lat": 11.422421,
+      "lng": 75.831579,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-9088331745",
+      "name": "Five Star Chicken",
+      "lat": 11.354399,
+      "lng": 75.75902,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7475237730",
+      "name": "Frootree",
+      "lat": 11.258961,
+      "lng": 75.804032,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7567034852",
+      "name": "Good Day Bake",
+      "area": "NH 212",
+      "lat": 11.301984,
+      "lng": 75.862152,
+      "specialty": "Regional",
+      "hours": "Mo-Su 09:00-21:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-802223675",
+      "name": "Happy Bakes",
+      "lat": 11.14556,
+      "lng": 75.965699,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895909251",
+      "name": "happy cup",
+      "lat": 11.258508,
+      "lng": 75.774573,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7475233017",
+      "name": "hotel solar",
+      "lat": 11.270319,
+      "lng": 75.777564,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895904851",
+      "name": "Ice Day Cafe",
+      "lat": 11.257973,
+      "lng": 75.773264,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-12366308010",
+      "name": "Juice Arena Restocafe",
+      "lat": 11.318717,
+      "lng": 75.938949,
+      "specialty": "Cafe",
+      "hours": "12:00-01:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-13700269185",
+      "name": "K57 cafe",
+      "lat": 11.364017,
+      "lng": 75.904344,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-13697888940",
+      "name": "Kadak chai",
+      "lat": 11.358214,
+      "lng": 75.909835,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-8348156494",
+      "name": "Kadalas Cafe",
+      "area": "South Beach Road, Kuttichira, Kozhikode, Kerala, 573001",
+      "lat": 11.247705,
+      "lng": 75.772538,
+      "specialty": "Cafe",
+      "hours": "Mo-Su 10:00-22:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-6907920830",
+      "name": "karimka tea shop",
+      "lat": 11.149797,
+      "lng": 75.923607,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895406117",
+      "name": "Kasco Fresh Bakery",
+      "lat": 11.176267,
+      "lng": 75.83298,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895888151",
+      "name": "Kausar Mandhi Restaurant",
+      "lat": 11.263571,
+      "lng": 75.772224,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-11586052189",
+      "name": "Kebabians",
+      "area": "Mankavu-Pantheerankave Road",
+      "lat": 11.230651,
+      "lng": 75.812761,
+      "specialty": "Kebab, tea, chicken",
+      "hours": "Mo-Su 09:00-23:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7474252714",
+      "name": "Kuttos Hot and Cool Bar",
+      "lat": 11.3183,
+      "lng": 75.800967,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-14022421601",
+      "name": "Lahar Cafe",
+      "area": "Beach Road",
+      "lat": 11.24105,
+      "lng": 75.774125,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895909253",
+      "name": "Lecake",
+      "lat": 11.258557,
+      "lng": 75.774747,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-921983369",
+      "name": "Madeena Bakery & Coolbar",
+      "area": "Calicut-Malappuram-Palakkad Highway NH 966",
+      "lat": 11.172842,
+      "lng": 75.903426,
+      "specialty": "Coffee shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7506918003",
+      "name": "mamo canteen",
+      "area": "manassery Road",
+      "lat": 11.312934,
+      "lng": 75.968652,
+      "specialty": "Coffee shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7766432101",
+      "name": "Meenachu Cafeteria",
+      "lat": 11.290221,
+      "lng": 75.801071,
+      "specialty": "Fast food",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895904849",
+      "name": "Memorice Calicut",
+      "lat": 11.257719,
+      "lng": 75.772396,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1352099387",
+      "name": "MHB-I MESS",
+      "lat": 11.31704,
+      "lng": 75.937016,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1352101270",
+      "name": "MHB-II MESS 1",
+      "lat": 11.316006,
+      "lng": 75.938234,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1352101269",
+      "name": "MHB-II MESS 2",
+      "lat": 11.316132,
+      "lng": 75.937636,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-12509599722",
+      "name": "Micro canteen",
+      "lat": 11.322047,
+      "lng": 75.93487,
+      "specialty": "Thai, sandwich, coffee shop, noodle, tea",
+      "hours": "Mo-Su 08:00-20:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-12509644677",
+      "name": "Micro canteen",
+      "lat": 11.321918,
+      "lng": 75.934755,
+      "specialty": "Coffee shop, tea, noodle, regional",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1352101421",
+      "name": "Micro Canteen",
+      "lat": 11.322021,
+      "lng": 75.934787,
+      "specialty": "Tea, coffee shop, noodle",
+      "hours": "Mo-Sa 08:00-20:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7475225880",
+      "name": "mid town cafe",
+      "lat": 11.271491,
+      "lng": 75.775849,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7523810425",
+      "name": "MijuRocks",
+      "lat": 11.40487,
+      "lng": 75.949333,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7567118779",
+      "name": "Milma Booth",
+      "area": "Kozhikode-Wayand Road",
+      "lat": 11.301896,
+      "lng": 75.862051,
+      "specialty": "Ice cream",
+      "hours": "Mo-Su 09:00-21:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-9790730253",
+      "name": "MILMA BOOTH",
+      "lat": 11.259708,
+      "lng": 75.807895,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-803703821",
+      "name": "milma cafe",
+      "lat": 11.195888,
+      "lng": 75.803721,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-13174660602",
+      "name": "Milma Tea shop",
+      "lat": 11.305221,
+      "lng": 75.877797,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7485362383",
+      "name": "Milma Tea Store",
+      "lat": 11.292873,
+      "lng": 75.825099,
+      "specialty": "Tea shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-14451598960",
+      "name": "Mirage Cinemas",
+      "lat": 11.25987,
+      "lng": 75.786878,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-14378269334",
+      "name": "Modern Bakery",
+      "area": "Parambath",
+      "lat": 11.355591,
+      "lng": 75.75859,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7567118733",
+      "name": "Moonlight Thattukada",
+      "area": "Kozhikode-Wayand Road",
+      "lat": 11.300881,
+      "lng": 75.860529,
+      "specialty": "Regional",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1390878471",
+      "name": "mountain tea shoap",
+      "area": "port land crussur road ( palakuzhy road )",
+      "lat": 11.200062,
+      "lng": 75.936643,
+      "specialty": "Pazham pori and beef, evenning tea shoap",
+      "hours": "4pm - 8:30",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-5275111087",
+      "name": "Muneer Bakery & Tea Shop",
+      "lat": 11.423123,
+      "lng": 75.831668,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-12758893201",
+      "name": "MVR Care Cafe",
+      "lat": 11.294629,
+      "lng": 75.947356,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895904859",
+      "name": "Nahdi Kuzhi Mandi",
+      "lat": 11.256425,
+      "lng": 75.773633,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7509425133",
+      "name": "New Edavana Store",
+      "area": "Mavoor-Medical College Road",
+      "lat": 11.262532,
+      "lng": 75.920477,
+      "specialty": "Tea shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7484382458",
+      "name": "New Star Bakery",
+      "area": "Modern Bazar",
+      "lat": 11.205451,
+      "lng": 75.812732,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-13700397160",
+      "name": "Nom Noms",
+      "lat": 11.32129,
+      "lng": 75.938168,
+      "specialty": "Momos, loaded fries, chat",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-8848944792",
+      "name": "Orange Bakery",
+      "area": "Olavattoor",
+      "lat": 11.215891,
+      "lng": 75.941845,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-8907308601",
+      "name": "oreo bakes",
+      "lat": 11.36266,
+      "lng": 75.757867,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1178317069",
+      "name": "Oven Heart Cakes 'n' cafe",
+      "lat": 11.295943,
+      "lng": 75.77907,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7507220668",
+      "name": "P C Coolbar",
+      "lat": 11.24427,
+      "lng": 75.888442,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1390863130",
+      "name": "pachunte chay peadia",
+      "lat": 11.189718,
+      "lng": 75.931121,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895904847",
+      "name": "Parsa Mughlai Restaurant",
+      "lat": 11.25857,
+      "lng": 75.775612,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7473405718",
+      "name": "Patchino Restauraant Bakery Cafe",
+      "lat": 11.28974,
+      "lng": 75.787369,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-14401764094",
+      "name": "PoshRobe Fashion",
+      "lat": 11.259293,
+      "lng": 75.806638,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7539256183",
+      "name": "rasna coolbar",
+      "lat": 11.380475,
+      "lng": 75.882644,
+      "specialty": "Tea shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-5275111100",
+      "name": "Real Cool Bar",
+      "lat": 11.422484,
+      "lng": 75.83158,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-8559597354",
+      "name": "RELAX BAKERY",
+      "area": "Aroor Road",
+      "lat": 11.175754,
+      "lng": 75.895873,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895904856",
+      "name": "Royal Hotel",
+      "lat": 11.256701,
+      "lng": 75.772761,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-13699083202",
+      "name": "Royal tea shope hot & cool",
+      "area": "Calicut-Malappuram-Palakkad Highway",
+      "lat": 11.145027,
+      "lng": 75.965979,
+      "specialty": "Tea shop",
+      "hours": "24/7",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7559688905",
+      "name": "Ruchi Bakes",
+      "lat": 11.410402,
+      "lng": 75.93706,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-360977424",
+      "name": "Sampthrupthi Mini Canteen",
+      "lat": 11.320775,
+      "lng": 75.936582,
+      "specialty": "Indian",
+      "hours": "0800 to 0100",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895904843",
+      "name": "sandwichwala",
+      "lat": 11.258849,
+      "lng": 75.775795,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7471472366",
+      "name": "Silver Hills Cafeteria",
+      "lat": 11.294907,
+      "lng": 75.812792,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895904846",
+      "name": "Sixth Avenue",
+      "lat": 11.258365,
+      "lng": 75.774995,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1075105738",
+      "name": "SP Bakery",
+      "lat": 11.19505,
+      "lng": 75.819434,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-8398954530",
+      "name": "sr bakery",
+      "lat": 11.126842,
+      "lng": 75.895626,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7509425130",
+      "name": "Sreemangalam.. thandor",
+      "area": "Mavoor-Medical College Road",
+      "lat": 11.262033,
+      "lng": 75.921629,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7465667093",
+      "name": "SS Coolbar",
+      "lat": 11.250808,
+      "lng": 75.841992,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-14009308001",
+      "name": "Starbucks",
+      "lat": 11.25075,
+      "lng": 75.771553,
+      "specialty": "Cafe",
+      "hours": "24/7",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-1430148206",
+      "name": "Starbucks",
+      "lat": 11.240581,
+      "lng": 75.80361,
+      "specialty": "Coffee shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7735508457",
+      "name": "Suktiya juice cafe & snacks",
+      "lat": 11.165469,
+      "lng": 75.876271,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-13123164332",
+      "name": "Sumedhyam",
+      "lat": 11.322842,
+      "lng": 75.937364,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-11219277168",
+      "name": "T kada",
+      "lat": 11.363661,
+      "lng": 75.966611,
+      "specialty": "Tea shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-8755561617",
+      "name": "T'o clock",
+      "lat": 11.442498,
+      "lng": 75.835413,
+      "specialty": "Tea shop",
+      "hours": "Mo-Sa 08:30-07:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-4788493720",
+      "name": "Take a Break",
+      "lat": 11.129882,
+      "lng": 75.894369,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7472840418",
+      "name": "tasty food",
+      "lat": 11.304959,
+      "lng": 75.795431,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-6907920832",
+      "name": "tea shop",
+      "lat": 11.149233,
+      "lng": 75.925017,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7514673022",
+      "name": "tea shop",
+      "lat": 11.301709,
+      "lng": 75.808318,
+      "specialty": "Tea shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7522352319",
+      "name": "Tea Shope",
+      "lat": 11.29803,
+      "lng": 75.947636,
+      "specialty": "Tea shop",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-13700397148",
+      "name": "Tea Talk",
+      "lat": 11.367507,
+      "lng": 75.956565,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7475774009",
+      "name": "tharavadu",
+      "lat": 11.293789,
+      "lng": 75.827162,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7746612143",
+      "name": "Thattukada Valliyoth",
+      "area": "Ekarool Iyyad Road",
+      "lat": 11.43336,
+      "lng": 75.873401,
+      "specialty": "Regional, tea",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-12343905244",
+      "name": "The Chai Seller",
+      "lat": 11.387363,
+      "lng": 75.920026,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-9790730246",
+      "name": "UNNIETTAN CHAYAKADA",
+      "lat": 11.26315,
+      "lng": 75.810134,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-8559825027",
+      "name": "Vintage Cafe",
+      "area": "Kozhikode",
+      "lat": 11.302592,
+      "lng": 75.904274,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-12366308007",
+      "name": "Vinu Tea Stall",
+      "lat": 11.318898,
+      "lng": 75.938958,
+      "specialty": "Tea shop",
+      "hours": "05:30-22:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-5275111112",
+      "name": "Vitamin Palace Hot & Cool",
+      "lat": 11.421701,
+      "lng": 75.831508,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-14426563083",
+      "name": "VK Restaurant",
+      "lat": 11.261762,
+      "lng": 75.801824,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-way-895909252",
+      "name": "Waffee House",
+      "lat": 11.258538,
+      "lng": 75.774676,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7473336944",
+      "name": "welcare engineering koel authorised",
+      "lat": 11.290998,
+      "lng": 75.765113,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7521038615",
+      "name": "White Coolbar",
+      "area": "Edavannapara -Kondotty Road",
+      "lat": 11.223938,
+      "lng": 75.972475,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-7567118737",
+      "name": "White Mountain",
+      "area": "Quilandy - Thamarassery - Edavanna Road",
+      "lat": 11.42796,
+      "lng": 75.926027,
+      "specialty": "Coffee shop",
+      "hours": "Mo-Su 08:00-22:00",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-14451560140",
+      "name": "XMart",
+      "lat": 11.260006,
+      "lng": 75.785475,
+      "specialty": "Cafe",
+      "source": "OpenStreetMap"
+    }
+  ]
+}

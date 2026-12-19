@@ -1,0 +1,5 @@
+{
+  "_readme": "Your own changes. The OpenStreetMap download never touches this file. 'edits' changes spots from spots.json by id; 'added' holds spots you added yourself.",
+  "edits": {},
+  "added": []
+}
