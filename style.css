@@ -1310,3 +1310,72 @@ body.adding #map .leaflet-interactive {
   background: var(--surface);
   font: inherit;
 }
+
+/* ---------- Suggest a spot ---------- */
+.suggest-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.suggest-form .where {
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+
+.suggest-form .where p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+}
+
+.form-error {
+  margin: 0 0 10px;
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Spam trap: hidden from people */
+.hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Suggestions waiting for review (edit mode) */
+.sugg-review {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sugg-review li {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.sugg-review .spot-meta {
+  white-space: normal;
+}
+
+.sugg-review .editor-actions {
+  margin-top: 6px;
+}

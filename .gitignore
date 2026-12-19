@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+
+# Backups made by tools/serve.py
+data/my-spots.json.bak
+*.tmp
+
+# Vercel
+.vercel/
+tools/supabase.json

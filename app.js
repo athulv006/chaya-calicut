@@ -65,6 +65,15 @@ let editorOn = false; // true only with tools/serve.py on your Mac
 let showHidden = false; // edit mode: also list spots you hid
 let moving = null; // edit mode: the item whose pin is being moved
 let adding = false; // edit mode: waiting for a tap on the map
+let suggestionsOn = false; // edit mode: Supabase is set up in tools/supabase.json
+let suggesting = false; // public: the "Suggest a spot" form is open
+let suggestMarker = null;
+
+// "Suggest a spot" settings from config.js (empty = feature hidden)
+const CONFIG = window.CHAYA_CONFIG || {};
+const SUPABASE_URL = String(CONFIG.supabaseUrl || "").replace(/\/+$/, "");
+const SUPABASE_KEY = String(CONFIG.supabaseKey || "");
+const canSuggest = SUPABASE_URL.startsWith("https://") && SUPABASE_KEY.length > 20;
 
 // ---------- Map ----------
 const map = L.map("map", { zoomControl: false }).setView(KOZHIKODE_CENTER, DEFAULT_ZOOM);
@@ -663,7 +672,11 @@ async function shareSpot(item) {
   }
 }
 
-$("detail-back").addEventListener("click", closeDetail);
+$("detail-back").addEventListener("click", () => {
+  if (suggesting) cancelSuggest();
+  else if (newSpotMarker) cancelAdding();
+  else closeDetail();
+});
 
 function openFromHash() {
   const m = /^#spot=(.+)$/.exec(location.hash);
@@ -900,6 +913,14 @@ document.addEventListener("keydown", (e) => {
 
 // Tapping empty map closes the open spot (phones get more map back)
 map.on("click", (e) => {
+  if (suggesting && suggestMarker) {
+    suggestMarker.setLatLng(e.latlng);
+    return;
+  }
+  if (newSpotMarker && !adding) {
+    newSpotMarker.setLatLng(e.latlng); // move the new pin while filling the form
+    return;
+  }
   if (adding) {
     placeNewSpot(e.latlng);
     return;
@@ -1150,7 +1171,8 @@ function cancelAdding() {
   listView.hidden = false;
 }
 
-function placeNewSpot(latlng) {
+// prefill: details from a suggestion you're reviewing (edit mode)
+function placeNewSpot(latlng, prefill = null) {
   adding = false;
   document.body.classList.remove("adding");
   if (newSpotMarker) map.removeLayer(newSpotMarker);
@@ -1159,9 +1181,12 @@ function placeNewSpot(latlng) {
   listView.hidden = true;
   detailView.hidden = false;
   detailBody.innerHTML =
-    `<h2 id="detail-name">Add a ${category === "tea" ? "tea spot" : "cafe"}</h2>` +
-    `<p class="detail-area">Drag the pin if it's not quite right. New spots are marked verified.</p>` +
-    `<section class="editor">${detailsFormHtml({}, "Add spot")}</section>`;
+    (prefill
+      ? `<h2 id="detail-name">Review suggestion</h2>` +
+        `<p class="detail-area">Check the name and drag the pin if needed, then add it to the app.</p>`
+      : `<h2 id="detail-name">Add a ${category === "tea" ? "tea spot" : "cafe"}</h2>` +
+        `<p class="detail-area">Drag the pin if it's not quite right. New spots are marked verified.</p>`) +
+    `<section class="editor">${detailsFormHtml(prefill || {}, prefill ? "Approve and add" : "Add spot")}</section>`;
   const form = detailBody.querySelector("form");
   form.elements.name.focus();
   form.querySelector('[data-form="cancel"]').addEventListener("click", cancelAdding);
@@ -1169,10 +1194,13 @@ function placeNewSpot(latlng) {
     e.preventDefault();
     const ll = newSpotMarker.getLatLng();
     const fields = readForm(form);
-    const spot = { id: `my-${Date.now()}`, ...fields, lat: round6(ll.lat), lng: round6(ll.lng), verified: true };
+    const spot = prefill
+      ? { id: `my-${Date.now()}`, ...fields, lat: round6(ll.lat), lng: round6(ll.lng), source: "suggestion" }
+      : { id: `my-${Date.now()}`, ...fields, lat: round6(ll.lat), lng: round6(ll.lng), verified: true };
     Object.keys(spot).forEach((k) => spot[k] === "" && delete spot[k]);
     mySpots.added.push(spot);
-    if (await saveMySpots("Spot added ✓")) {
+    if (await saveMySpots(prefill ? "Approved and added ✓" : "Spot added ✓")) {
+      if (prefill && prefill.suggestionId) await setSuggestionStatus(prefill.suggestionId, "approved");
       map.removeLayer(newSpotMarker);
       newSpotMarker = null;
       selected = null;
@@ -1195,8 +1223,15 @@ function setupEditorBar() {
   bar.innerHTML =
     `<span class="editor-bar-title">Edit mode</span>` +
     `<label class="editor-toggle"><input type="checkbox" id="show-hidden" /> Show hidden</label>` +
+    (suggestionsOn
+      ? `<button type="button" class="btn btn-small" id="review-btn">Suggestions <span class="cat-count" id="sugg-count"></span></button>`
+      : "") +
     `<button type="button" class="btn btn-primary btn-small" id="add-spot">+ Add spot</button>`;
   listView.insertBefore(bar, listView.firstChild);
+  if (suggestionsOn) {
+    $("review-btn").addEventListener("click", showSuggestions);
+    refreshSuggestionCount();
+  }
   $("add-spot").addEventListener("click", startAdding);
   $("show-hidden").addEventListener("change", (e) => {
     showHidden = e.target.checked;
@@ -1209,6 +1244,259 @@ function setupEditorBar() {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && adding) cancelAdding();
 });
+
+// ----- Reviewing suggestions (edit mode, needs tools/supabase.json) -----
+let pendingSuggestions = [];
+
+async function fetchSuggestions() {
+  const r = await fetch("api/suggestions", { cache: "no-store" });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || "HTTP " + r.status);
+  pendingSuggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
+  return pendingSuggestions;
+}
+
+async function refreshSuggestionCount() {
+  try {
+    await fetchSuggestions();
+    const el = $("sugg-count");
+    if (el) el.textContent = pendingSuggestions.length || "";
+  } catch (err) {
+    console.error("Couldn't load suggestions:", err);
+  }
+}
+
+async function setSuggestionStatus(id, status) {
+  try {
+    const r = await fetch(`api/suggestions/${encodeURIComponent(id)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    pendingSuggestions = pendingSuggestions.filter((x) => x.id !== id);
+    const el = $("sugg-count");
+    if (el) el.textContent = pendingSuggestions.length || "";
+    return true;
+  } catch (err) {
+    console.error(err);
+    toast("Couldn't update the suggestion. Is tools/serve.py still running?");
+    return false;
+  }
+}
+
+async function showSuggestions() {
+  if (selected) closeDetail();
+  listView.hidden = true;
+  detailView.hidden = false;
+  detailBody.innerHTML = `<h2 id="detail-name">Suggestions</h2><p class="detail-area">Loading…</p>`;
+  try {
+    await fetchSuggestions();
+  } catch (err) {
+    detailBody.innerHTML =
+      `<h2 id="detail-name">Suggestions</h2>` +
+      `<p class="detail-area">Couldn't load them: ${escapeHtml(err.message)}</p>`;
+    return;
+  }
+  renderSuggestions();
+}
+
+function renderSuggestions() {
+  if (pendingSuggestions.length === 0) {
+    detailBody.innerHTML =
+      `<h2 id="detail-name">Suggestions</h2>` +
+      `<p class="detail-area">No new suggestions right now. 🎉</p>`;
+    return;
+  }
+  detailBody.innerHTML =
+    `<h2 id="detail-name">Suggestions</h2>` +
+    `<p class="detail-area">${plural(pendingSuggestions.length, "spot")} waiting for you. ` +
+    `Review opens it on the map so you can fix it before adding.</p>` +
+    `<ul class="sugg-review">` +
+    pendingSuggestions
+      .map(
+        (x) =>
+          `<li data-id="${escapeHtml(x.id)}">` +
+          `<span class="spot-name">${escapeHtml(x.name)}</span>` +
+          `<span class="spot-meta">${x.category === "cafe" ? "🥐 Cafe" : "☕ Tea spot"}` +
+          (x.area ? ` · ${escapeHtml(x.area)}` : "") +
+          ` · ${escapeHtml(new Date(x.created_at).toLocaleDateString())}</span>` +
+          (x.notes ? `<span class="spot-meta">“${escapeHtml(x.notes)}”</span>` : "") +
+          `<span class="editor-actions">` +
+          `<button type="button" class="btn btn-primary btn-small" data-sugg="review">Review</button>` +
+          `<button type="button" class="btn btn-small btn-danger" data-sugg="reject">Reject</button>` +
+          `</span></li>`
+      )
+      .join("") +
+    `</ul>`;
+  detailBody.querySelectorAll(".sugg-review li").forEach((li) => {
+    const x = pendingSuggestions.find((s) => s.id === li.dataset.id);
+    li.querySelector('[data-sugg="review"]').addEventListener("click", () => {
+      setCategory(x.category === "cafe" ? "cafe" : "tea", { keepSearch: true });
+      render();
+      placeNewSpot(L.latLng(x.lat, x.lng), {
+        suggestionId: x.id,
+        name: x.name,
+        area: x.area || "",
+        notes: x.notes || "",
+        category: x.category,
+      });
+      flyToPoint([x.lat, x.lng], 17);
+    });
+    li.querySelector('[data-sugg="reject"]').addEventListener("click", async () => {
+      if (!confirm(`Reject "${x.name}"?`)) return;
+      if (await setSuggestionStatus(x.id, "rejected")) {
+        toast("Rejected");
+        renderSuggestions();
+      }
+    });
+  });
+}
+
+// =========================================================
+// Suggest a spot (the public site, saved to Supabase)
+// =========================================================
+function setupSuggestButton() {
+  if (!canSuggest || $("suggest-cta")) return;
+  const box = document.createElement("div");
+  box.id = "suggest-cta";
+  box.className = "suggest-cta";
+  box.innerHTML =
+    `<span>Know a spot that's missing?</span>` +
+    `<button type="button" class="btn btn-small" id="suggest-btn">+ Suggest a spot</button>`;
+  listView.insertBefore(box, listView.querySelector(".credit"));
+  $("suggest-btn").addEventListener("click", startSuggest);
+}
+
+// Kozhikode area (same limits as the database)
+const inArea = (ll) => ll.lat >= 11.0 && ll.lat <= 11.6 && ll.lng >= 75.6 && ll.lng <= 76.1;
+
+function startSuggest() {
+  if (selected) closeDetail();
+  suggesting = true;
+  const start = userLocation ? L.latLng(userLocation) : map.getCenter();
+  suggestMarker = L.marker(start, {
+    icon: category === "cafe" ? cafePinIcon : pinIcon,
+    draggable: true,
+    zIndexOffset: 2000,
+  }).addTo(map);
+
+  listView.hidden = true;
+  detailView.hidden = false;
+  detailBody.innerHTML =
+    `<h2 id="detail-name">Suggest a spot</h2>` +
+    `<p class="detail-area">We'll check it and add it to the map.</p>` +
+    `<form class="editor-box editor-form suggest-form" novalidate>` +
+    `<div class="where">` +
+    `<p><strong>Where is it?</strong> Use your location if you're there now, or drag the pin / tap the map.</p>` +
+    `<button type="button" class="btn" id="use-location">📍 Use my location</button>` +
+    `</div>` +
+    `<label><span>Name *</span><input name="name" required maxlength="80" autocomplete="off" placeholder="Name of the shop" /></label>` +
+    `<label><span>Type</span><select name="category">` +
+    `<option value="tea"${category === "tea" ? " selected" : ""}>☕ Tea spot</option>` +
+    `<option value="cafe"${category === "cafe" ? " selected" : ""}>🥐 Cafe</option>` +
+    `</select></label>` +
+    `<label><span>Area</span><input name="area" maxlength="80" autocomplete="off" placeholder="e.g. Beach Road" /></label>` +
+    `<label><span>Why is it good?</span><input name="notes" maxlength="300" autocomplete="off" placeholder="e.g. Best sulaimani near the beach" /></label>` +
+    // Hidden field that only spam bots fill in
+    `<label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>` +
+    `<p class="form-error" role="alert" hidden></p>` +
+    `<div class="editor-actions">` +
+    `<button type="submit" class="btn btn-primary">Send suggestion</button>` +
+    `<button type="button" class="btn" data-form="cancel">Cancel</button>` +
+    `</div></form>`;
+  setSheet("peek");
+  flyToPoint(start, Math.max(map.getZoom(), 16));
+
+  const form = detailBody.querySelector("form");
+  const errorEl = form.querySelector(".form-error");
+  const showError = (msg) => {
+    errorEl.textContent = msg;
+    errorEl.hidden = !msg;
+  };
+  form.elements.category.addEventListener("change", () =>
+    suggestMarker.setIcon(form.elements.category.value === "cafe" ? cafePinIcon : pinIcon)
+  );
+  form.querySelector('[data-form="cancel"]').addEventListener("click", cancelSuggest);
+  $("use-location").addEventListener("click", async () => {
+    const btn = $("use-location");
+    btn.disabled = true;
+    btn.textContent = "Finding you…";
+    try {
+      await updateLocation();
+      suggestMarker.setLatLng(userLocation);
+      flyToPoint(userLocation, 17);
+      btn.textContent = "📍 Pin moved to you";
+    } catch (err) {
+      showError(err.message);
+      btn.textContent = "📍 Use my location";
+    }
+    btn.disabled = false;
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showError("");
+    if (form.elements.website.value) return; // a bot
+    const name = form.elements.name.value.trim();
+    const ll = suggestMarker.getLatLng();
+    if (name.length < 2) return showError("Please type the name of the shop.");
+    if (!inArea(ll)) return showError("That pin is outside Kozhikode. Move it to the spot.");
+    const submit = form.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+    const ok = await sendSuggestion({
+      name,
+      category: form.elements.category.value,
+      area: form.elements.area.value.trim() || null,
+      notes: form.elements.notes.value.trim() || null,
+      lat: round6(ll.lat),
+      lng: round6(ll.lng),
+    });
+    if (ok) {
+      detailBody.innerHTML =
+        `<h2 id="detail-name">Thank you! ☕</h2>` +
+        `<p class="detail-area">We got your suggestion for “${escapeHtml(name)}”. ` +
+        `It'll show up on the map once we've checked it.</p>` +
+        `<div class="detail-actions"><button type="button" class="btn btn-primary" id="suggest-done">Back to the map</button></div>`;
+      $("suggest-done").addEventListener("click", cancelSuggest);
+    } else {
+      submit.disabled = false;
+      submit.textContent = "Send suggestion";
+      showError(navigator.onLine ? "Couldn't send it. Please try again in a moment." : "You're offline. Try again when you have internet.");
+    }
+  });
+  form.elements.name.focus({ preventScroll: true });
+}
+
+async function sendSuggestion(row) {
+  const headers = {
+    apikey: SUPABASE_KEY,
+    "Content-Type": "application/json",
+    Prefer: "return=minimal",
+  };
+  // Older "anon" keys also go in the Authorization header
+  if (!SUPABASE_KEY.startsWith("sb_")) headers.Authorization = `Bearer ${SUPABASE_KEY}`;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/suggestions`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(row),
+    });
+    return r.ok;
+  } catch (err) {
+    console.error("Suggestion failed:", err);
+    return false;
+  }
+}
+
+function cancelSuggest() {
+  suggesting = false;
+  if (suggestMarker) map.removeLayer(suggestMarker);
+  suggestMarker = null;
+  detailView.hidden = true;
+  listView.hidden = false;
+}
 
 // ---------- Load the spots ----------
 function showLoading() {
@@ -1275,9 +1563,12 @@ async function loadSpots() {
     const [data, mine, editor] = await Promise.all([
       fetchJson("data/spots.json", false),
       fetchJson("data/my-spots.json", true).catch(() => null),
-      fetch("api/editor", { cache: "no-store" })
-        .then((r) => r.ok && r.headers.get("content-type")?.includes("json"))
-        .catch(() => false),
+      // Edit mode only exists on your own computer (tools/serve.py)
+      ["localhost", "127.0.0.1"].includes(location.hostname)
+        ? fetch("api/editor", { cache: "no-store" })
+            .then((r) => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : null))
+            .catch(() => null)
+        : null,
     ]);
     baseSpots = Array.isArray(data.spots) ? data.spots : [];
     if (mine && typeof mine === "object") {
@@ -1287,8 +1578,10 @@ async function loadSpots() {
         added: Array.isArray(mine.added) ? mine.added : [],
       };
     }
-    editorOn = Boolean(editor);
+    editorOn = Boolean(editor && editor.editor);
+    suggestionsOn = Boolean(editor && editor.suggestions);
     if (editorOn) setupEditorBar();
+    else setupSuggestButton();
 
     buildSpots();
     render();

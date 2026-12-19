@@ -18,6 +18,8 @@ Plain HTML, CSS and JavaScript, with Leaflet + OpenStreetMap for the map.
 - tools/serve.py: runs the app on your Mac with edit mode
 - tools/update-spots.py: downloads fresh OpenStreetMap data
 - icons/: app icons
+- config.js: Supabase settings for "Suggest a spot" (public key only)
+- tools/supabase-setup.sql: creates the suggestions table
 - vercel.json: tells Vercel not to cache sw.js, so updates reach phones
 
 ## Run it on your Mac (with edit mode)
@@ -82,6 +84,26 @@ tags and the name (chaya, chai, tea shop, sulaimani... means tea).
 If a place is in the wrong tab, open it in edit mode, choose
 Edit details, and change Type.
 
+## Suggestions from visitors (Supabase, free)
+On the live site, people can tap "+ Suggest a spot", put a pin where the
+spot is (or use their location), and send its name. Suggestions wait in
+a free Supabase database until you approve them on your Mac.
+
+One-time setup:
+1. Create a free account at supabase.com and a new project
+   (region: Mumbai).
+2. In the project, open SQL Editor, paste everything from
+   tools/supabase-setup.sql, and click Run.
+3. Open Settings > API Keys. Put the Project URL and the PUBLISHABLE
+   key into config.js. These two are safe to be public.
+4. Put the URL and the SECRET key into tools/supabase.json on your Mac:
+       {"url": "https://xxxx.supabase.co", "secret_key": "sb_secret_..."}
+   Never share the secret key or put it in config.js. tools/supabase.json
+   is in .gitignore, so it never goes to GitHub.
+5. Restart python3 tools/serve.py. The edit bar now shows a
+   "Suggestions" button: Review opens a suggestion on the map so you can
+   fix it and add it, or Reject it.
+
 ## How the app works for people
 - Phones: the map fills the screen. The list sits in a sheet at the
   bottom: drag the little bar up for more list, down for more map.
@@ -93,4 +115,4 @@ Edit details, and change Type.
 
 ## After changing any file
 Open sw.js and raise the number in CACHE_NAME (for example
-chaya-v6 to chaya-v7), so phones that installed the app get the update.
+chaya-v7 to chaya-v8), so phones that installed the app get the update.
