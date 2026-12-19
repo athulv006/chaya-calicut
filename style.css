@@ -1312,6 +1312,12 @@ body.adding #map .leaflet-interactive {
 }
 
 /* ---------- Suggest a spot ---------- */
+.suggest-btn {
+  margin-left: auto;
+  border-color: var(--accent);
+  color: var(--brand);
+}
+
 .suggest-cta {
   display: flex;
   align-items: center;

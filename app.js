@@ -1357,15 +1357,16 @@ function renderSuggestions() {
 // Suggest a spot (the public site, saved to Supabase)
 // =========================================================
 function setupSuggestButton() {
-  if (!canSuggest || $("suggest-cta")) return;
-  const box = document.createElement("div");
-  box.id = "suggest-cta";
-  box.className = "suggest-cta";
-  box.innerHTML =
-    `<span>Know a spot that's missing?</span>` +
-    `<button type="button" class="btn btn-small" id="suggest-btn">+ Suggest a spot</button>`;
-  listView.insertBefore(box, listView.querySelector(".credit"));
-  $("suggest-btn").addEventListener("click", startSuggest);
+  if (!canSuggest || $("suggest-btn")) return;
+  // Sits next to "All spots / Nearby", so it's easy to find
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "suggest-btn";
+  btn.className = "btn btn-small suggest-btn";
+  btn.textContent = "+ Suggest a spot";
+  const seg = document.querySelector(".filters .segmented");
+  seg.insertAdjacentElement("afterend", btn);
+  btn.addEventListener("click", startSuggest);
 }
 
 // Kozhikode area (same limits as the database)
