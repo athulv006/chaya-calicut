@@ -151,23 +151,24 @@ function plural(n, word) {
   return `${n} ${word}${n === 1 ? "" : "s"}`;
 }
 
-// A free link that opens directions in the phone's maps app (or Google Maps
-// in a browser). No API key needed.
-// - Spots you've verified or added: we trust our pin, so we send the exact spot.
-// - Other spots (OpenStreetMap pins can be a little off): we send the shop's
-//   name + area + "Kozhikode", so Google finds its own listing for that shop,
-//   which is usually more accurate. We only link to Google; nothing is copied.
+// A free link to Google Maps for getting there. No API key needed, and
+// nothing is copied from Google: we only open it.
+// - Spots you've verified or added: we trust our pin, so directions go
+//   straight to it.
+// - Other spots (OpenStreetMap pins and names can be off): we open Google Maps
+//   searching for the shop's name AROUND our pin. Google then shows its own
+//   listing of that shop nearby (not a same-named place across town), and you
+//   tap Directions there.
 function directionsUrl(spot) {
-  const trustPin = spot.verified || spot.mine;
-  const destination = trustPin
-    ? `${spot.lat},${spot.lng}`
-    : [spot.name, spot.area, "Kozhikode, Kerala"].filter(Boolean).join(", ");
-  let url =
-    "https://www.google.com/maps/dir/?api=1" +
-    `&destination=${encodeURIComponent(destination)}` +
-    "&travelmode=driving";
-  if (userLocation) url += `&origin=${userLocation[0]},${userLocation[1]}`;
-  return url;
+  if (spot.verified || spot.mine) {
+    let url =
+      "https://www.google.com/maps/dir/?api=1" +
+      `&destination=${spot.lat},${spot.lng}` +
+      "&travelmode=driving";
+    if (userLocation) url += `&origin=${userLocation[0]},${userLocation[1]}`;
+    return url;
+  }
+  return `https://www.google.com/maps/search/${encodeURIComponent(spot.name)}/@${spot.lat},${spot.lng},17z`;
 }
 
 // For spots that came from OpenStreetMap, a link to the original entry
@@ -611,7 +612,7 @@ function openDetail(item, { fly = true } = {}) {
       ? `<p class="verified-pill">${ICONS.check(14)} Verified: we've checked this spot</p>`
       : "") +
     `<div class="detail-actions">` +
-    `<a class="btn btn-primary" href="${directionsUrl(spot)}" target="_blank" rel="noopener">${ICONS.directions} Directions</a>` +
+    `<a class="btn btn-primary" href="${directionsUrl(spot)}" target="_blank" rel="noopener">${ICONS.directions} ${spot.verified || spot.mine ? "Directions" : "Open in Google Maps"}</a>` +
     `<button type="button" class="btn" id="share-btn">${ICONS.share} Share</button>` +
     `</div>` +
     (facts.length
