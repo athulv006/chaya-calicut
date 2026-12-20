@@ -13,6 +13,9 @@ create table if not exists public.suggestions (
   status      text not null default 'pending' check (status in ('pending', 'approved', 'rejected'))
 );
 
+-- Added later: the shop's Google Maps link (optional)
+alter table public.suggestions add column if not exists gmaps text check (char_length(gmaps) <= 500);
+
 -- Row Level Security: visitors may only ADD a pending suggestion.
 -- They can't read, change or delete anything.
 alter table public.suggestions enable row level security;

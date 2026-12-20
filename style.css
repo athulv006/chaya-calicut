@@ -1403,3 +1403,18 @@ body.adding #map .leaflet-interactive {
   color: var(--brand);
   font-weight: 600;
 }
+
+/* Notes under the Directions button */
+.maps-note,
+.approx-note {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: #8a5a1f;
+  background: #fbf1e2;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.maps-note {
+  color: #2e5d43;
+  background: #e8f3ec;
+}

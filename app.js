@@ -153,22 +153,43 @@ function plural(n, word) {
 
 // A free link to Google Maps for getting there. No API key needed, and
 // nothing is copied from Google: we only open it.
-// - Spots you've verified or added: we trust our pin, so directions go
-//   straight to it.
-// - Other spots (OpenStreetMap pins and names can be off): we open Google Maps
-//   searching for the shop's name AROUND our pin. Google then shows its own
-//   listing of that shop nearby (not a same-named place across town), and you
-//   tap Directions there.
+// - A spot with a Google Maps link (pasted by you) opens that exact shop in
+//   Google Maps; tap Directions there.
+// - Every other spot gets one-tap directions straight to our pin (no name
+//   search, so Google can't pick a different shop with the same name).
+// - Spots without a link that you haven't verified show an "approximate"
+//   note, because OpenStreetMap pins can be a little off.
 function directionsUrl(spot) {
-  if (spot.verified || spot.mine) {
-    let url =
-      "https://www.google.com/maps/dir/?api=1" +
-      `&destination=${spot.lat},${spot.lng}` +
-      "&travelmode=driving";
-    if (userLocation) url += `&origin=${userLocation[0]},${userLocation[1]}`;
-    return url;
+  const link = cleanMapsLink(spot.gmaps);
+  if (link) return link;
+  let url =
+    "https://www.google.com/maps/dir/?api=1" +
+    `&destination=${spot.lat},${spot.lng}` +
+    "&travelmode=driving";
+  if (userLocation) url += `&origin=${userLocation[0]},${userLocation[1]}`;
+  return url;
+}
+
+// Accepts what Google Maps' Share button gives you (it may include the shop's
+// name before the link) and returns just the link, or "" if it isn't a
+// Google Maps link. Only https Google Maps addresses are allowed.
+function cleanMapsLink(text) {
+  if (!text || typeof text !== "string") return "";
+  const found = text.match(/https:\/\/[^\s<>"']+/);
+  if (!found) return "";
+  let url;
+  try {
+    url = new URL(found[0]);
+  } catch {
+    return "";
   }
-  return `https://www.google.com/maps/search/${encodeURIComponent(spot.name)}/@${spot.lat},${spot.lng},17z`;
+  const host = url.hostname.toLowerCase();
+  const ok =
+    host === "maps.app.goo.gl" ||
+    (host === "goo.gl" && url.pathname.startsWith("/maps")) ||
+    host === "maps.google.com" ||
+    (/^(www\.)?google\.[a-z.]{2,6}$/.test(host) && url.pathname.startsWith("/maps"));
+  return ok ? url.href : "";
 }
 
 // For spots that came from OpenStreetMap, a link to the original entry
@@ -612,9 +633,14 @@ function openDetail(item, { fly = true } = {}) {
       ? `<p class="verified-pill">${ICONS.check(14)} Verified: we've checked this spot</p>`
       : "") +
     `<div class="detail-actions">` +
-    `<a class="btn btn-primary" href="${directionsUrl(spot)}" target="_blank" rel="noopener">${ICONS.directions} ${spot.verified || spot.mine ? "Directions" : "Open in Google Maps"}</a>` +
+    `<a class="btn btn-primary" href="${directionsUrl(spot)}" target="_blank" rel="noopener">${ICONS.directions} Directions</a>` +
     `<button type="button" class="btn" id="share-btn">${ICONS.share} Share</button>` +
     `</div>` +
+    (cleanMapsLink(spot.gmaps)
+      ? `<p class="maps-note">Opens this shop in Google Maps. Tap Directions there.</p>`
+      : spot.verified || spot.mine
+        ? ""
+        : `<p class="approx-note">Location is approximate: this spot hasn't been checked yet, so look for the shop when you get close.</p>`) +
     (facts.length
       ? `<ul class="facts">` +
         facts
@@ -1214,6 +1240,7 @@ const FIELDS = [
   ["specialty", "Known for", "e.g. Sulaimani, ginger chaya"],
   ["hours", "Hours", "e.g. 6 AM to 10 PM"],
   ["notes", "Notes", "Anything worth knowing"],
+  ["gmaps", "Google Maps link", "Paste the shop's Share link from Google Maps"],
 ];
 
 function detailsFormHtml(spot, submitLabel) {
@@ -1237,10 +1264,19 @@ function detailsFormHtml(spot, submitLabel) {
   );
 }
 
+// Returns null (and says why) if the Google Maps link isn't valid
 function readForm(form) {
   const out = {};
   FIELDS.forEach(([key]) => (out[key] = form.elements[key].value.trim()));
   out.category = form.elements.category.value;
+  if (out.gmaps) {
+    out.gmaps = cleanMapsLink(out.gmaps);
+    if (!out.gmaps) {
+      toast("That isn't a Google Maps link. In Google Maps, open the shop, tap Share, then Copy link.");
+      form.elements.gmaps.focus();
+      return null;
+    }
+  }
   return out;
 }
 
@@ -1252,7 +1288,8 @@ function showDetailsForm(item) {
   form.querySelector('[data-form="cancel"]').addEventListener("click", () => (slot.innerHTML = ""));
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    updateSpot(item, readForm(form), "Details saved");
+    const fields = readForm(form);
+    if (fields) updateSpot(item, fields, "Details saved");
   });
 }
 
@@ -1298,6 +1335,7 @@ function placeNewSpot(latlng, prefill = null) {
     e.preventDefault();
     const ll = newSpotMarker.getLatLng();
     const fields = readForm(form);
+    if (!fields) return;
     const spot = prefill
       ? { id: `my-${Date.now()}`, ...fields, lat: round6(ll.lat), lng: round6(ll.lng), source: "suggestion" }
       : { id: `my-${Date.now()}`, ...fields, lat: round6(ll.lat), lng: round6(ll.lng), verified: true };
@@ -1445,6 +1483,7 @@ function renderSuggestions() {
         name: x.name,
         area: x.area || "",
         notes: x.notes || "",
+        gmaps: cleanMapsLink(x.gmaps || x.notes),
         category: x.category,
       });
       flyToPoint([x.lat, x.lng], 17);
@@ -1505,6 +1544,7 @@ function startSuggest() {
     `</select></label>` +
     `<label><span>Area</span><input name="area" maxlength="80" autocomplete="off" placeholder="e.g. Beach Road" /></label>` +
     `<label><span>Why is it good?</span><input name="notes" maxlength="300" autocomplete="off" placeholder="e.g. Best sulaimani near the beach" /></label>` +
+    `<label><span>Google Maps link (optional)</span><input name="gmaps" maxlength="500" autocomplete="off" inputmode="url" placeholder="In Google Maps: Share, then Copy link" /></label>` +
     // Hidden field that only spam bots fill in
     `<label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>` +
     `<p class="form-error" role="alert" hidden></p>` +
@@ -1549,6 +1589,10 @@ function startSuggest() {
     const ll = suggestMarker.getLatLng();
     if (name.length < 2) return showError("Please type the name of the shop.");
     if (!inArea(ll)) return showError("That pin is outside Kozhikode. Move it to the spot.");
+    const gmapsRaw = form.elements.gmaps.value.trim();
+    const gmaps = cleanMapsLink(gmapsRaw);
+    if (gmapsRaw && !gmaps)
+      return showError("That isn't a Google Maps link. In Google Maps, open the shop, tap Share, then Copy link.");
     const submit = form.querySelector('button[type="submit"]');
     submit.disabled = true;
     submit.textContent = "Sending…";
@@ -1557,6 +1601,7 @@ function startSuggest() {
       category: form.elements.category.value,
       area: form.elements.area.value.trim() || null,
       notes: form.elements.notes.value.trim() || null,
+      gmaps: gmaps || null,
       lat: round6(ll.lat),
       lng: round6(ll.lng),
     });
@@ -1585,11 +1630,17 @@ async function sendSuggestion(row) {
   // Older "anon" keys also go in the Authorization header
   if (!SUPABASE_KEY.startsWith("sb_")) headers.Authorization = `Bearer ${SUPABASE_KEY}`;
   try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/suggestions`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(row),
-    });
+    const send = (body) =>
+      fetch(`${SUPABASE_URL}/rest/v1/suggestions`, { method: "POST", headers, body: JSON.stringify(body) });
+    let r = await send(row);
+    // If the database doesn't have the gmaps column yet, send without it
+    // (the link goes into the notes instead, if it fits)
+    if (!r.ok && row.gmaps && (r.status === 400 || r.status === 404)) {
+      const { gmaps, ...rest } = row;
+      const notes = [rest.notes, gmaps].filter(Boolean).join(" ");
+      if (notes.length <= 300) rest.notes = notes;
+      r = await send(rest);
+    }
     return r.ok;
   } catch (err) {
     console.error("Suggestion failed:", err);

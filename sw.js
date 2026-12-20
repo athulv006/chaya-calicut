@@ -1,6 +1,6 @@
 // Chaya Calicut service worker
 // Change the version number whenever you change files, so phones get the update.
-const CACHE_NAME = "chaya-v10";
+const CACHE_NAME = "chaya-v11";
 
 // Files that make up the app itself (the map library is saved inside the app now).
 const APP_FILES = [
